@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outbound Agentes IA — prospección B2B en español, instalada en su equipo</title>
+<meta name="description" content="Instalamos Hermes Agent y el skill Outbound Agentes IA: investiga empresas, identifica al decisor y redacta correos hiperpersonalizados en español. Usted revisa y envía.">
+<style>
+  :root{
+    --bg:#f6f1e7;
+    --surface:#fffdf8;
+    --ink:#211c15;
+    --muted:#6b5f4e;
+    --line:#ddd3c0;
+    --accent:#a8531f;
+    --accent-ink:#fff8ef;
+    --dark:#26201a;
+    --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 1.1rem}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.1;margin:0}
+  h1{font-size:clamp(2.3rem,4.6vw,3.6rem)}
+  h2{font-size:clamp(1.7rem,2.8vw,2.35rem);margin-bottom:.5rem}
+  h3{font-size:1.2rem}
+  p{margin:.7rem 0}
+  .muted{color:var(--muted)}
+  .lede{font-size:1.15rem;color:var(--muted);max-width:52ch}
+  .btn{display:inline-flex;align-items:center;gap:.55rem;min-height:46px;padding:.72rem 1.15rem;border-radius:8px;font-weight:600;font-size:.98rem;text-decoration:none;transition:transform .15s ease,background .15s ease}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-primary:hover{background:#8f4418;transform:translateY(-1px)}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);background:transparent}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+  header.site{border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:var(--serif);font-size:1.05rem;text-decoration:none}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
+  .nav-links{display:flex;gap:1.4rem;font-size:.92rem}
+  .nav-links a{text-decoration:none;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+  @media(max-width:720px){.nav-links{display:none}}
+
+  .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;padding:84px 0 72px}
+  .hero .actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
+  .hero .note{font-size:.85rem;color:var(--muted);margin-top:1rem}
+
+  .pipeline{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 18px 40px -30px rgba(38,32,26,.45)}
+  .pipeline .ph{display:flex;justify-content:space-between;align-items:baseline;padding:2px 4px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+  .pipeline .ph strong{font-family:var(--serif);font-size:1rem}
+  .pipeline .ph span{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .lead{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px dashed var(--line)}
+  .lead:last-child{border-bottom:0}
+  .lead .who{font-size:.9rem;font-weight:600}
+  .lead .role{font-size:.76rem;color:var(--muted)}
+  .score{font-family:var(--serif);font-size:1.05rem;min-width:34px;text-align:right}
+  .temp{font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.22rem .5rem;border-radius:999px}
+  .t-frio{background:#ece7db;color:#6b5f4e}
+  .t-tibio{background:#f6e2c8;color:#8a5a1e}
+  .t-caliente{background:#f3d9cc;color:#8f3d12}
+  .caption{font-size:.72rem;color:var(--muted);margin-top:.8rem;text-align:right}
+
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  .section-head{max-width:62ch;margin-bottom:2.4rem}
+  .section-head .lede{margin-top:.6rem}
+
+  .problem{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+  .problem .num{font-family:var(--serif);font-size:2.2rem;color:var(--accent);line-height:1;margin-bottom:.7rem}
+  .problem h3{margin-bottom:.3rem}
+  .problem p{font-size:.95rem;color:var(--muted);margin:0}
+  .closing{margin-top:2.2rem;font-size:1.05rem;max-width:60ch}
+
+  .flow{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  .step{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .step .n{font-family:var(--serif);font-size:1.1rem;color:var(--accent)}
+  .step strong{display:block;font-size:.98rem}
+  .step span{font-size:.88rem;color:var(--muted)}
+
+  .includes{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+  .check{list-style:none;padding:0;margin:0}
+  .check li{position:relative;padding:.5rem 0 .5rem 1.7rem;border-bottom:1px solid var(--line);font-size:.97rem}
+  .check li::before{content:"";position:absolute;left:2px;top:1.05rem;width:9px;height:9px;border:2px solid var(--accent);border-radius:50%}
+  .how{counter-reset:h}
+  .how .h{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px 0}
+  .how .h::before{counter-increment:h;content:counter(h,decimal-leading-zero);font-family:var(--serif);color:var(--accent);font-size:1rem}
+  .how p{margin:0;font-size:.95rem}
+
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .plan{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column}
+  .plan.featured{border:2px solid var(--accent);position:relative}
+  .plan .badge{position:absolute;top:-12px;left:24px;background:var(--accent);color:var(--accent-ink);font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .6rem;border-radius:999px}
+  .plan h3{margin-bottom:.2rem}
+  .plan .price{font-family:var(--serif);font-size:2rem;margin:.5rem 0 .1rem}
+  .plan .price small{font-family:var(--sans);font-size:.8rem;color:var(--muted);font-weight:400}
+  .plan ul{list-style:none;padding:0;margin:1rem 0 1.4rem;flex:1}
+  .plan li{font-size:.9rem;color:var(--muted);padding:.32rem 0;border-bottom:1px dashed var(--line)}
+  .plan .btn{width:100%;justify-content:center}
+  .plan-note{margin-top:1.2rem;font-size:.9rem;color:var(--muted)}
+  .plan-note a{color:var(--accent)}
+
+  .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+  .trust .t{padding-top:14px;border-top:2px solid var(--accent)}
+  .trust strong{display:block;font-size:.95rem;margin-bottom:.25rem}
+  .trust span{font-size:.86rem;color:var(--muted)}
+
+  details{border-bottom:1px solid var(--line);padding:14px 0}
+  summary{cursor:pointer;font-weight:600;font-size:.97rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--accent);font-weight:700}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);font-size:.93rem;margin:.6rem 0 0}
+
+  .cta{background:var(--dark);color:#f6f1e7;border-top:0}
+  .cta .inner{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+  .cta h2{color:#fffdf8}
+  .cta p{color:#cfc4b2;margin:.4rem 0 0}
+  .cta .btn-primary{background:var(--accent);color:#fff8ef}
+
+  footer{padding:34px 0;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer a{color:var(--muted);text-decoration:none}
+  footer a:hover{color:var(--accent)}
+
+  @media(max-width:900px){
+    .hero,.includes{grid-template-columns:1fr;gap:36px}
+    .problem,.trust{grid-template-columns:1fr;gap:24px}
+    .flow{grid-template-columns:1fr}
+    .plans{grid-template-columns:1fr}
+    .hero{padding-top:56px}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="dot"></span>Outbound Agentes IA</a>
+    <nav class="nav-links" aria-label="Secciones">
+      <a href="#problema">Problema</a>
+      <a href="#flujo">Cómo funciona</a>
+      <a href="#paquetes">Paquetes</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <section class="hero" style="border-top:0">
+      <div>
+        <p class="kicker">Prospección B2B · en español</p>
+        <h1>Su equipo vende.<br>La investigación la hace el agente.</h1>
+        <p class="lede">Instalamos <strong>Hermes Agent</strong> y el skill <strong>Outbound Agentes IA</strong>: un flujo que investiga empresas, identifica al decisor y redacta correos hiperpersonalizados en español. Usted revisa y envía.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://wa.me/50237648910?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Outbound%20Agentes%20IA">Hablar por WhatsApp</a>
+          <a class="btn btn-ghost" href="#paquetes">Ver paquetes</a>
+        </div>
+        <p class="note">Instalación en una sesión · Windows, macOS o Linux · Sin mensualidad obligatoria.</p>
+      </div>
+
+      <aside class="pipeline" aria-label="Ejemplo del pipeline de leads">
+        <div class="ph"><strong>Pipeline</strong><span>Ejemplo ilustrativo</span></div>
+        <div class="lead">
+          <div><div class="who">Nexo</div><div class="role">LATAM · VP de Alianzas</div></div>
+          <div class="score">87</div><span class="temp t-caliente">Caliente</span>
+        </div>
+        <div class="lead">
+          <div><div class="who">Tostaduría Antigua</div><div class="role">Guatemala · Dir. Comercial</div></div>
+          <div class="score">74</div><span class="temp t-tibio">Tibio</span>
+        </div>
+        <div class="lead">
+          <div><div class="who">Grupo Atlas</div><div class="role">LATAM · CEO</div></div>
+          <div class="score">62</div><span class="temp t-frio">Frío</span>
+        </div>
+        <p class="caption">Score BANT · temperatura del lead · todo local</p>
+      </aside>
+    </section>
+  </div>
+
+  <section id="problema">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">El trabajo que nadie quiere hacer</p>
+        <h2>Investigar a mano no cabe en la semana.</h2>
+        <p class="lede">El outbound funciona cuando el mensaje demuestra que usted leyó a la empresa. El problema es que hacerlo bien, uno por uno, consume las horas que deberían ir a vender.</p>
+      </div>
+      <div class="problem">
+        <div>
+          <div class="num">01</div>
+          <h3>Investigar</h3>
+          <p>Sitio, noticias, LinkedIn, financiación, decisor. Horas por prospecto antes de escribir una sola línea.</p>
+        </div>
+        <div>
+          <div class="num">02</div>
+          <h3>Escribir</h3>
+          <p>El correo genérico se ignora. Personalizar a escala no cabe en la agenda de un equipo pequeño.</p>
+        </div>
+        <div>
+          <div class="num">03</div>
+          <h3>Seguir</h3>
+          <p>El pipeline se enfría porque el seguimiento depende de la memoria y del día que haya tiempo.</p>
+        </div>
+      </div>
+      <p class="closing">El agente hace la investigación y el borrador. Usted conserva el criterio, el envío y la relación con el prospecto.</p>
+    </div>
+  </section>
+
+  <section id="flujo">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">El flujo</p>
+        <h2>Siete pasos, de empresa desconocida a reunión.</h2>
+        <p class="lede">El mismo proceso que hace un buen vendedor, ejecutado por el agente y supervisado por usted.</p>
+      </div>
+      <div class="flow">
+        <div class="step"><span class="n">01</span><div><strong>Generación de leads</strong><span>Busca empresas por sector, región o señal.</span></div></div>
+        <div class="step"><span class="n">02</span><div><strong>Enriquecimiento</strong><span>Sitio, noticias y señales sociales de la empresa.</span></div></div>
+        <div class="step"><span class="n">03</span><div><strong>Decisor</strong><span>Identifica nombre y cargo; si no, lo marca pendiente.</span></div></div>
+        <div class="step"><span class="n">04</span><div><strong>Email por verificar</strong><span>Propone el patrón; usted confirma antes de enviar.</span></div></div>
+        <div class="step"><span class="n">05</span><div><strong>Correo hiperpersonalizado</strong><span>Menciona un hecho real y cierra con una pregunta.</span></div></div>
+        <div class="step"><span class="n">06</span><div><strong>Seguimiento</strong><span>Variante contextual según respuesta o silencio.</span></div></div>
+        <div class="step"><span class="n">07</span><div><strong>Reunión</strong><span>Marca el lead caliente y prepara el resumen.</span></div></div>
+        <div class="step"><span class="n">→</span><div><strong>Usted decide</strong><span>Revisa, envía y avanza el pipeline.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="incluye">
+    <div class="wrap includes">
+      <div>
+        <p class="kicker">Qué incluye</p>
+        <h2>Llave en mano.</h2>
+        <ul class="check">
+          <li>Instalación y configuración de Hermes Agent en su equipo.</li>
+          <li>Skill Outbound Agentes IA + pipeline local (<code>leads.json</code>).</li>
+          <li>Plantillas de correo y LinkedIn en español.</li>
+          <li>Capacitación inicial de 60 minutos.</li>
+          <li>Un ciclo completo verificado con un prospecto real suyo.</li>
+          <li>README de uso y aviso de licencia en regla.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="kicker">Cómo se trabaja</p>
+        <h2>Tres pasos.</h2>
+        <div class="how">
+          <div class="h"><p><strong>Instalamos y configuramos.</strong> Una sesión con su equipo, su API key y su primer pipeline.</p></div>
+          <div class="h"><p><strong>Usted pide; el agente investiga y redacta.</strong> Empresa, sector o lista: devuelve contexto y borrador.</p></div>
+          <div class="h"><p><strong>Usted revisa y envía.</strong> El pipeline marca temperatura y estado; el criterio sigue siendo suyo.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="paquetes">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Paquetes</p>
+        <h2>Precios claros, en quetzales.</h2>
+        <p class="lede">Pago único de instalación; el soporte mensual es opcional. La API key del modelo va aparte.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Esencial</h3>
+          <div class="price">Q1,500 <small>pago único</small></div>
+          <ul>
+            <li>Instalación + configuración</li>
+            <li>Skill + pipeline local</li>
+            <li>README de uso</li>
+            <li>1 h de capacitación</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/50237648910?text=Hola%2C%20me%20interesa%20el%20paquete%20Esencial%20de%20Outbound%20Agentes%20IA">Elegir Esencial</a>
+        </div>
+        <div class="plan featured">
+          <span class="badge">Recomendado</span>
+          <h3>Profesional</h3>
+          <div class="price">Q2,500 <small>pago único</small></div>
+          <ul>
+            <li>Todo lo del Esencial</li>
+            <li>2 h de capacitación</li>
+            <li>Plantillas ajustadas a su negocio</li>
+            <li>30 días de soporte</li>
+          </ul>
+          <a class="btn btn-primary" href="https://wa.me/50237648910?text=Hola%2C%20me%20interesa%20el%20paquete%20Profesional%20de%20Outbound%20Agentes%20IA">Elegir Profesional</a>
+        </div>
+        <div class="plan">
+          <h3>Soporte</h3>
+          <div class="price">Q750 <small>por mes</small></div>
+          <ul>
+            <li>Actualizaciones del skill</li>
+            <li>Soporte por WhatsApp o correo</li>
+            <li>Revisión del pipeline</li>
+            <li>Horario hábil</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/50237648910?text=Hola%2C%20me%20interesa%20el%20soporte%20mensual%20de%20Outbound%20Agentes%20IA">Consultar soporte</a>
+        </div>
+      </div>
+      <p class="plan-note">¿Plataforma web o integración con su CRM? <a href="https://wa.me/50237648910?text=Hola%2C%20quiero%20cotizar%20una%20soluci%C3%B3n%20a%20medida">Pida una cotización a medida</a>. Precios en quetzales; impuestos aplicables según ley.</p>
+    </div>
+  </section>
+
+  <section id="confianza">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">En qué puede confiar</p>
+        <h2>Diseñado para que usted mantenga el control.</h2>
+      </div>
+      <div class="trust">
+        <div class="t"><strong>No envía correos</strong><span>Redacta y organiza. El envío y la relación son suyos.</span></div>
+        <div class="t"><strong>Todo local</strong><span>Sus leads y borradores viven en su equipo, no en un servicio externo.</span></div>
+        <div class="t"><strong>En español</strong><span>Tono y plantillas para su mercado, no traducciones automáticas.</span></div>
+        <div class="t"><strong>Licencia en regla</strong><span>Hermes es MIT; el skill se licencia para su uso comercial.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Preguntas frecuentes</p>
+        <h2>Lo que suele preguntarse antes.</h2>
+      </div>
+      <details><summary>¿Necesito una API key?</summary><p>Sí. El agente usa un proveedor de LLM (OpenRouter, Anthropic, OpenAI, Google, entre otros). La clave y su consumo van aparte de la instalación.</p></details>
+      <details><summary>¿Funciona en Windows, macOS y Linux?</summary><p>Sí. Hermes Agent corre en los tres. La instalación se hace en su equipo, no en la nube.</p></details>
+      <details><summary>¿El agente contacta a los prospectos?</summary><p>No. Investiga, redacta y organiza el pipeline; usted revisa y envía. Esa frontera es deliberada.</p></details>
+      <details><summary>¿Cuánto tarda la instalación?</summary><p>Una sesión. El primer ciclo completo se verifica el mismo día con un prospecto real suyo.</p></details>
+      <details><summary>¿Qué pasa con mis datos?</summary><p>Se quedan en su equipo. El pipeline es un archivo local y no se comparte con terceros.</p></details>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap inner">
+      <div>
+        <h2>¿Hablamos 15 minutos?</h2>
+        <p>Le muestro el flujo con un prospecto suyo y vemos si encaja.</p>
+      </div>
+      <a class="btn btn-primary" href="https://wa.me/50237648910?text=Hola%2C%20quiero%20agendar%2015%20minutos%20para%20ver%20Outbound%20Agentes%20IA">Escribir por WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Moris Polanco — Editorial Arjé · Guatemala</span>
+    <span>WhatsApp <a href="https://wa.me/50237648910">+502 3764 8910</a> · <a href="https://morispolanco.site">morispolanco.site</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
