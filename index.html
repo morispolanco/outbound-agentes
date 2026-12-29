@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Outbound Agentes IA — prospección B2B en español, instalada en su equipo</title>
-<meta name="description" content="Instalamos Hermes Agent y el skill Outbound Agentes IA: investiga empresas, identifica al decisor y redacta correos hiperpersonalizados en español. Usted revisa y envía.">
+<title>Outbound Agentes IA como servicio · prospección B2B en español, sin instalar nada</title>
+<meta name="description" content="El flujo de Outbound Agentes IA ejecutado por Instinct: investiga empresas, identifica al decisor y redacta correos hiperpersonalizados en español. Sin instalar nada, sin API key, cobro mensual. Usted revisa y envía.">
 <style>
   :root{
     --bg:#f6f1e7;
@@ -43,10 +43,11 @@
   .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
   .brand{display:flex;align-items:center;gap:.6rem;font-family:var(--serif);font-size:1.05rem;text-decoration:none}
   .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
+  .brand small{font-family:var(--sans);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
   .nav-links{display:flex;gap:1.4rem;font-size:.92rem}
   .nav-links a{text-decoration:none;color:var(--muted)}
   .nav-links a:hover{color:var(--ink)}
-  @media(max-width:720px){.nav-links{display:none}}
+  @media(max-width:780px){.nav-links{display:none}.brand small{display:none}}
 
   .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;padding:84px 0 72px}
   .hero .actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem}
@@ -92,18 +93,50 @@
   .how .h::before{counter-increment:h;content:counter(h,decimal-leading-zero);font-family:var(--serif);color:var(--accent);font-size:1rem}
   .how p{margin:0;font-size:.95rem}
 
+  /* comparación */
+  .cmp{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .cmp-row{display:grid;grid-template-columns:1.05fr 1fr 1fr}
+  .cmp-row>div{padding:14px 18px;border-top:1px solid var(--line);font-size:.92rem}
+  .cmp-row.head>div{border-top:0;background:var(--dark);color:#f6f1e7;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:13px 18px}
+  .cmp-row.head>div.svc{background:var(--dark);color:#f3c9ac}
+  .cmp-row>div.k{font-weight:600;color:var(--ink);background:#f1ebdf}
+  .cmp-row>div.svc{background:#fdf6ef}
+  .cmp-row:first-child>div.k{border-top:0}
+  .cmp-note{font-size:.9rem;color:var(--muted);margin-top:1rem;max-width:70ch}
+
+  .balance{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:2.6rem;align-items:start}
+  .bal{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+  .bal.hl{border:2px solid var(--accent)}
+  .bal h3{margin-bottom:.2rem}
+  .bal .sub{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 1rem}
+  .bal ul{list-style:none;padding:0;margin:0}
+  .bal li{position:relative;padding:.42rem 0 .42rem 1.6rem;font-size:.92rem;color:var(--muted);border-bottom:1px dashed var(--line)}
+  .bal li:last-child{border-bottom:0}
+  .bal li::before{position:absolute;left:0;top:.42rem;font-weight:700;font-family:var(--serif)}
+  .bal li.up::before{content:"+";color:#6f7a3f}
+  .bal li.down::before{content:"–";color:var(--accent)}
+  .bal .divider{margin:1.1rem 0 .4rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
+
+  .caveat{border-left:3px solid var(--accent);padding:.2rem 0 .2rem 20px;margin-top:2.4rem;max-width:72ch}
+  .caveat strong{font-family:var(--serif);font-size:1.05rem;display:block;margin-bottom:.3rem}
+  .caveat p{font-size:.95rem;color:var(--muted);margin:.4rem 0}
+
   .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
   .plan{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column}
-  .plan.featured{border:2px solid var(--accent);position:relative}
-  .plan .badge{position:absolute;top:-12px;left:24px;background:var(--accent);color:var(--accent-ink);font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.25rem .6rem;border-radius:999px}
   .plan h3{margin-bottom:.2rem}
-  .plan .price{font-family:var(--serif);font-size:2rem;margin:.5rem 0 .1rem}
+  .plan .tag{font-size:.8rem;color:var(--muted);margin:.1rem 0 0}
+  .plan .price{font-family:var(--serif);font-size:2rem;margin:.7rem 0 .1rem}
   .plan .price small{font-family:var(--sans);font-size:.8rem;color:var(--muted);font-weight:400}
   .plan ul{list-style:none;padding:0;margin:1rem 0 1.4rem;flex:1}
   .plan li{font-size:.9rem;color:var(--muted);padding:.32rem 0;border-bottom:1px dashed var(--line)}
   .plan .btn{width:100%;justify-content:center}
-  .plan-note{margin-top:1.2rem;font-size:.9rem;color:var(--muted)}
+  .plan-note{margin-top:1.2rem;font-size:.9rem;color:var(--muted);max-width:70ch}
   .plan-note a{color:var(--accent)}
+
+  .warranty{margin-top:2rem;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--surface);border-radius:0 12px 12px 0;padding:22px 24px;max-width:78ch}
+  .warranty h3{font-family:var(--serif);font-size:1.15rem;margin:0 0 .3rem}
+  .warranty p{font-size:.94rem;color:var(--muted);margin:.55rem 0}
+  .warranty a{color:var(--accent)}
 
   .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
   .trust .t{padding-top:14px;border-top:2px solid var(--accent)}
@@ -116,6 +149,7 @@
   summary::after{content:"+";color:var(--accent);font-weight:700}
   details[open] summary::after{content:"–"}
   details p{color:var(--muted);font-size:.93rem;margin:.6rem 0 0}
+  details a{color:var(--accent)}
 
   .cta{background:var(--dark);color:#f6f1e7;border-top:0}
   .cta .inner{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
@@ -133,7 +167,15 @@
     .problem,.trust{grid-template-columns:1fr;gap:24px}
     .flow{grid-template-columns:1fr}
     .plans{grid-template-columns:1fr}
+    .balance{grid-template-columns:1fr}
     .hero{padding-top:56px}
+    .cmp-row{grid-template-columns:1fr}
+    .cmp-row>div{border-top:0;padding:10px 18px}
+    .cmp-row>div.k{border-top:1px solid var(--line);padding-top:16px}
+    .cmp-row>div::before{content:attr(data-label);display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:2px}
+    .cmp-row.head{display:none}
+    .cmp-row>div.svc{border-top:1px dashed var(--line)}
+    .cmp-row>div:last-child{padding-bottom:16px}
   }
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
@@ -142,11 +184,11 @@
 
 <header class="site">
   <div class="wrap nav">
-    <a class="brand" href="#top"><span class="dot"></span>Outbound Agentes IA</a>
+    <a class="brand" href="#top"><span class="dot"></span>Outbound Agentes IA <small>· servicio</small></a>
     <nav class="nav-links" aria-label="Secciones">
-      <a href="#problema">Problema</a>
       <a href="#flujo">Cómo funciona</a>
-      <a href="#paquetes">Paquetes</a>
+      <a href="#comparacion">Comparación</a>
+      <a href="#paquetes">Combinaciones</a>
       <a href="#faq">Preguntas</a>
     </nav>
   </div>
@@ -156,14 +198,14 @@
   <div class="wrap">
     <section class="hero" style="border-top:0">
       <div>
-        <p class="kicker">Prospección B2B · en español</p>
-        <h1>Su equipo vende.<br>La investigación la hace el agente.</h1>
-        <p class="lede">Instalamos <strong>Hermes Agent</strong> y el skill <strong>Outbound Agentes IA</strong>: un flujo que investiga empresas, identifica al decisor y redacta correos hiperpersonalizados en español. Usted revisa y envía.</p>
+        <p class="kicker">Prospección B2B · en español · servicio mensual</p>
+        <h1>Su equipo vende.<br>La investigación la hacemos nosotros.</h1>
+        <p class="lede">El flujo de <strong>Outbound Agentes IA</strong>, ejecutado por Instinct: investiga empresas, identifica al decisor y redacta correos hiperpersonalizados en español. <strong>Nada que instalar, ninguna API key, ninguna máquina prendida.</strong> Usted revisa y envía.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://wa.me/50237648910?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Outbound%20Agentes%20IA">Hablar por WhatsApp</a>
-          <a class="btn btn-ghost" href="#paquetes">Ver paquetes</a>
+          <a class="btn btn-primary" href="https://wa.me/50237648910?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20Outbound%20Agentes%20IA%20como%20servicio">Hablar por WhatsApp</a>
+          <a class="btn btn-ghost" href="#paquetes">Ver combinaciones</a>
         </div>
-        <p class="note">Instalación en una sesión · Windows, macOS o Linux · Sin mensualidad obligatoria.</p>
+        <p class="note">Servicio mensual · sin pago de instalación · mes a mes</p>
       </div>
 
       <aside class="pipeline" aria-label="Ejemplo del pipeline de leads">
@@ -180,7 +222,7 @@
           <div><div class="who">Grupo Atlas</div><div class="role">LATAM · CEO</div></div>
           <div class="score">62</div><span class="temp t-frio">Frío</span>
         </div>
-        <p class="caption">Score BANT · temperatura del lead · todo local</p>
+        <p class="caption">Score BANT · temperatura · la tabla se abre en el teléfono</p>
       </aside>
     </section>
   </div>
@@ -209,7 +251,7 @@
           <p>El pipeline se enfría porque el seguimiento depende de la memoria y del día que haya tiempo.</p>
         </div>
       </div>
-      <p class="closing">El agente hace la investigación y el borrador. Usted conserva el criterio, el envío y la relación con el prospecto.</p>
+      <p class="closing">Nosotros hacemos la investigación y el borrador. Usted conserva el criterio, el envío y la relación con el prospecto.</p>
     </div>
   </section>
 
@@ -218,16 +260,16 @@
       <div class="section-head">
         <p class="kicker">El flujo</p>
         <h2>Siete pasos, de empresa desconocida a reunión.</h2>
-        <p class="lede">El mismo proceso que hace un buen vendedor, ejecutado por el agente y supervisado por usted.</p>
+        <p class="lede">El mismo proceso del skill, ejecutado de nuestro lado y supervisado por usted. Sin <code>pipeline.py</code>, sin archivos que mantener, sin nada que actualizar.</p>
       </div>
       <div class="flow">
-        <div class="step"><span class="n">01</span><div><strong>Generación de leads</strong><span>Busca empresas por sector, región o señal.</span></div></div>
-        <div class="step"><span class="n">02</span><div><strong>Enriquecimiento</strong><span>Sitio, noticias y señales sociales de la empresa.</span></div></div>
-        <div class="step"><span class="n">03</span><div><strong>Decisor</strong><span>Identifica nombre y cargo; si no, lo marca pendiente.</span></div></div>
-        <div class="step"><span class="n">04</span><div><strong>Email por verificar</strong><span>Propone el patrón; usted confirma antes de enviar.</span></div></div>
-        <div class="step"><span class="n">05</span><div><strong>Correo hiperpersonalizado</strong><span>Menciona un hecho real y cierra con una pregunta.</span></div></div>
-        <div class="step"><span class="n">06</span><div><strong>Seguimiento</strong><span>Variante contextual según respuesta o silencio.</span></div></div>
-        <div class="step"><span class="n">07</span><div><strong>Reunión</strong><span>Marca el lead caliente y prepara el resumen.</span></div></div>
+        <div class="step"><span class="n">01</span><div><strong>Generación de leads</strong><span>Busco empresas por sector, región o señal de expansión.</span></div></div>
+        <div class="step"><span class="n">02</span><div><strong>Enriquecimiento</strong><span>Sitio, noticias, LinkedIn y financiación de la empresa.</span></div></div>
+        <div class="step"><span class="n">03</span><div><strong>Decisor</strong><span>Identifico nombre y cargo; si no aparece, lo dejo pendiente.</span></div></div>
+        <div class="step"><span class="n">04</span><div><strong>Email por verificar</strong><span>Propongo el patrón del dominio. La dirección exacta la confirma usted al enviar.</span></div></div>
+        <div class="step"><span class="n">05</span><div><strong>Correo hiperpersonalizado</strong><span>Menciona un hecho real de la empresa y cierra con una pregunta.</span></div></div>
+        <div class="step"><span class="n">06</span><div><strong>Seguimiento</strong><span>Redacto la variante según si respondió o se quedó en silencio.</span></div></div>
+        <div class="step"><span class="n">07</span><div><strong>Reunión</strong><span>Marco el lead caliente y le dejo el resumen y la invitación listos.</span></div></div>
         <div class="step"><span class="n">→</span><div><strong>Usted decide</strong><span>Revisa, envía y avanza el pipeline.</span></div></div>
       </div>
     </div>
@@ -237,24 +279,142 @@
     <div class="wrap includes">
       <div>
         <p class="kicker">Qué incluye</p>
-        <h2>Llave en mano.</h2>
+        <h2>Hecho, no instalado.</h2>
         <ul class="check">
-          <li>Instalación y configuración de Hermes Agent en su equipo.</li>
-          <li>Skill Outbound Agentes IA + pipeline local (<code>leads.json</code>).</li>
-          <li>Plantillas de correo y LinkedIn en español.</li>
-          <li>Capacitación inicial de 60 minutos.</li>
-          <li>Un ciclo completo verificado con un prospecto real suyo.</li>
-          <li>README de uso y aviso de licencia en regla.</li>
+          <li>Puesta en marcha: oferta, cliente ideal y segmento, en una llamada.</li>
+          <li>Investigación y enriquecimiento de cada empresa del lote.</li>
+          <li>Decisor con nombre y cargo cuando existe; si no, marcado pendiente.</li>
+          <li>Un correo redactado por empresa, en español, con un hecho real citado.</li>
+          <li>Seguimientos redactados para los que no responden.</li>
+          <li>Una tabla que abre y edita desde el teléfono: temperatura, score BANT, estado y última fecha de contacto.</li>
+          <li>Al cierre de cada mes, la tabla en CSV. Suya, para llevarla a donde quiera.</li>
         </ul>
       </div>
       <div>
         <p class="kicker">Cómo se trabaja</p>
         <h2>Tres pasos.</h2>
         <div class="how">
-          <div class="h"><p><strong>Instalamos y configuramos.</strong> Una sesión con su equipo, su API key y su primer pipeline.</p></div>
-          <div class="h"><p><strong>Usted pide; el agente investiga y redacta.</strong> Empresa, sector o lista: devuelve contexto y borrador.</p></div>
-          <div class="h"><p><strong>Usted revisa y envía.</strong> El pipeline marca temperatura y estado; el criterio sigue siendo suyo.</p></div>
+          <div class="h"><p><strong>Definimos la oferta y el segmento.</strong> Una llamada de 30 minutos: qué vende, a quién, y qué señal indica que una empresa está creciendo.</p></div>
+          <div class="h"><p><strong>Cada semana llega el lote.</strong> Empresas investigadas, decisor, correo redactado y la tabla actualizada, por el canal que ya usa.</p></div>
+          <div class="h"><p><strong>Usted revisa y envía.</strong> Me dice qué respondió; redacto el seguimiento y ajusto el guion del mes siguiente.</p></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="comparacion">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Las dos formas</p>
+        <h2>Instalación o servicio. Cada una tiene su costo.</h2>
+        <p class="lede">El mismo trabajo, hecho por mí en los dos casos. Cambia dónde corre el flujo, quién lo opera y qué pasa cuando su equipo no tiene tiempo.</p>
+      </div>
+
+      <div class="cmp" role="table" aria-label="Comparación entre instalación y servicio">
+        <div class="cmp-row head" role="row">
+          <div role="columnheader">Criterio</div>
+          <div role="columnheader">Instalación (Hermes)</div>
+          <div class="svc" role="columnheader">Servicio (Instinct)</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="k" role="cell">Dónde corre</div>
+          <div role="cell" data-label="Instalación">En su equipo.</div>
+          <div class="svc" role="cell" data-label="Servicio">En mi cuenta de Instinct.</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="k" role="cell">Qué hay que instalar</div>
+          <div role="cell" data-label="Instalación">Hermes Agent y el skill, en una sesión.</div>
+          <div class="svc" role="cell" data-label="Servicio">Nada.</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="k" role="cell">API key del modelo</div>
+          <div role="cell" data-label="Instalación">Suya, y su consumo va aparte.</div>
+          <div class="svc" role="cell" data-label="Servicio">No hace falta: el modelo corre de mi lado.</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="k" role="cell">Computadora prendida</div>
+          <div role="cell" data-label="Instalación">Sí, para que el agente trabaje.</div>
+          <div class="svc" role="cell" data-label="Servicio">No. No depende de su equipo.</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="k" role="cell">Quién lo opera</div>
+          <div role="cell" data-label="Instalación">Alguien de su equipo, con la capacitación.</div>
+          <div class="svc" role="cell" data-label="Servicio">Yo. Usted solo revisa y envía.</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="k" role="cell">Primer resultado</div>
+          <div role="cell" data-label="Instalación">El mismo día de la instalación.</div>
+          <div class="svc" role="cell" data-label="Servicio">En la semana siguiente a la puesta en marcha.</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="k" role="cell">Cómo se paga</div>
+          <div role="cell" data-label="Instalación">Q1,500 o Q2,500 una vez, más la API key.</div>
+          <div class="svc" role="cell" data-label="Servicio">Mensual, sin pago de instalación.</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="k" role="cell">Cuando no hay tiempo</div>
+          <div role="cell" data-label="Instalación">El flujo se detiene: nadie lo está operando.</div>
+          <div class="svc" role="cell" data-label="Servicio">El lote sigue llegando y lo revisa cuando pueda.</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="k" role="cell">Dónde viven los leads</div>
+          <div role="cell" data-label="Instalación">En un archivo de su equipo, y de nadie más.</div>
+          <div class="svc" role="cell" data-label="Servicio">En mi cuenta mientras trabajo para usted; al cierre del mes se los entrego en CSV.</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="k" role="cell">Si quiere modificarlo</div>
+          <div role="cell" data-label="Instalación">Tiene el skill y el código: lo cambia, o lo manda a cambiar.</div>
+          <div class="svc" role="cell" data-label="Servicio">Me lo pide y lo ajusto yo.</div>
+        </div>
+        <div class="cmp-row" role="row">
+          <div class="k" role="cell">Si quiere dejarlo</div>
+          <div role="cell" data-label="Instalación">Se queda con lo instalado y lo sigue usando.</div>
+          <div class="svc" role="cell" data-label="Servicio">Deja de pagar y se lleva la tabla. El flujo se detiene.</div>
+        </div>
+      </div>
+      <p class="cmp-note">Las dos ofertas son mías y hacen el mismo trabajo. La instalación le deja el motor en la casa; el servicio se lo deja resuelto sin que usted tenga que operarlo.</p>
+
+      <div class="balance">
+        <div class="bal">
+          <h3>Instalación</h3>
+          <p class="sub">Qué gana</p>
+          <ul>
+            <li class="up">Todo queda en su equipo. Sus leads no pasan por mi cuenta ni por la de nadie más.</li>
+            <li class="up">Paga una vez. No hay mensualidad que se acumule.</li>
+            <li class="up">El flujo es suyo: puede leerlo, cambiarlo y adaptarlo sin pedirme permiso.</li>
+            <li class="up">No depende de mí ni de mi agenda.</li>
+          </ul>
+          <p class="divider">Qué pierde</p>
+          <ul>
+            <li class="down">Necesita una API key, una máquina prendida y alguien que sepa pedirle las cosas al agente.</li>
+            <li class="down">El skill cambia con el tiempo y cada cambio hay que instalarlo.</li>
+            <li class="down">Si su equipo no lo usa, no produce nada, y la instalación ya está pagada.</li>
+          </ul>
+        </div>
+
+        <div class="bal hl">
+          <h3>Servicio</h3>
+          <p class="sub">Qué gana</p>
+          <ul>
+            <li class="up">No instala nada, no paga API key y no necesita tener una computadora prendida.</li>
+            <li class="up">El trabajo sale aunque su equipo esté ocupado, de viaje o sin personal.</li>
+            <li class="up">El guion se ajusta cada mes con lo que respondieron los prospectos.</li>
+            <li class="up">Arranca sobre un segmento real suyo, no sobre una demostración.</li>
+          </ul>
+          <p class="divider">Qué pierde</p>
+          <ul>
+            <li class="down">Paga todos los meses. Con los años sale más caro que la instalación.</li>
+            <li class="down">Sus leads pasan por mi cuenta de Instinct mientras trabajo para usted. No los comparto con terceros, pero no están solo en su equipo.</li>
+            <li class="down">Depende de mí. Si me enfermo o tengo mucha carga, el lote se atrasa.</li>
+            <li class="down">No puede tocar el pipeline usted mismo: los cambios se piden.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="caveat">
+        <strong>Lo que esto significa para sus datos.</strong>
+        <p>Con el servicio, la lista de empresas, los nombres de los decisores y los borradores viven en mi cuenta de Instinct, no en su computadora. Se procesan con un proveedor de modelos y quedan en el historial del trabajo. No los uso para otro cliente ni los vendo.</p>
+        <p>Al cierre de cada mes le entrego la tabla en CSV, y si me lo pide borro lo demás. Si eso no le acomoda, la instalación deja todo en su equipo y no pasa por mí. Prefiero que lo sepa antes de contratar, no después.</p>
       </div>
     </div>
   </section>
@@ -262,47 +422,58 @@
   <section id="paquetes">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Paquetes</p>
-        <h2>Precios claros, en quetzales.</h2>
-        <p class="lede">Pago único de instalación; el soporte mensual es opcional. La API key del modelo va aparte.</p>
+        <p class="kicker">Combinaciones</p>
+        <h2>Tres combinaciones mensuales, en quetzales.</h2>
+        <p class="lede">Se diferencian en volumen y en cuánta atención piden. Sin pago de instalación: el primer mes incluye la puesta en marcha.</p>
       </div>
       <div class="plans">
         <div class="plan">
           <h3>Esencial</h3>
-          <div class="price">Q1,500 <small>pago único</small></div>
+          <p class="tag">Un segmento a la vez.</p>
+          <div class="price">Q1,900 <small>por mes</small></div>
           <ul>
-            <li>Instalación + configuración</li>
-            <li>Skill + pipeline local</li>
-            <li>README de uso</li>
-            <li>1 h de capacitación</li>
+            <li>Hasta 20 empresas investigadas y redactadas al mes</li>
+            <li>Un segmento</li>
+            <li>Tabla con temperatura y BANT</li>
+            <li>Un seguimiento por lead</li>
+            <li>Revisión mensual escrita</li>
           </ul>
-          <a class="btn btn-ghost" href="https://wa.me/50237648910?text=Hola%2C%20me%20interesa%20el%20paquete%20Esencial%20de%20Outbound%20Agentes%20IA">Elegir Esencial</a>
-        </div>
-        <div class="plan featured">
-          <span class="badge">Recomendado</span>
-          <h3>Profesional</h3>
-          <div class="price">Q2,500 <small>pago único</small></div>
-          <ul>
-            <li>Todo lo del Esencial</li>
-            <li>2 h de capacitación</li>
-            <li>Plantillas ajustadas a su negocio</li>
-            <li>30 días de soporte</li>
-          </ul>
-          <a class="btn btn-primary" href="https://wa.me/50237648910?text=Hola%2C%20me%20interesa%20el%20paquete%20Profesional%20de%20Outbound%20Agentes%20IA">Elegir Profesional</a>
+          <a class="btn btn-ghost" href="https://wa.me/50237648910?text=Hola%2C%20me%20interesa%20la%20combinaci%C3%B3n%20Esencial%20del%20servicio%20Outbound%20Agentes%20IA">Consultar Esencial</a>
         </div>
         <div class="plan">
-          <h3>Soporte</h3>
-          <div class="price">Q750 <small>por mes</small></div>
+          <h3>Profesional</h3>
+          <p class="tag">Dos segmentos y seguimiento semanal.</p>
+          <div class="price">Q3,500 <small>por mes</small></div>
           <ul>
-            <li>Actualizaciones del skill</li>
-            <li>Soporte por WhatsApp o correo</li>
-            <li>Revisión del pipeline</li>
-            <li>Horario hábil</li>
+            <li>Hasta 40 empresas al mes</li>
+            <li>Dos segmentos en paralelo</li>
+            <li>Seguimientos cada semana</li>
+            <li>Ajuste del guion según respuestas</li>
+            <li>Llamada de 30 minutos al mes</li>
           </ul>
-          <a class="btn btn-ghost" href="https://wa.me/50237648910?text=Hola%2C%20me%20interesa%20el%20soporte%20mensual%20de%20Outbound%20Agentes%20IA">Consultar soporte</a>
+          <a class="btn btn-ghost" href="https://wa.me/50237648910?text=Hola%2C%20me%20interesa%20la%20combinaci%C3%B3n%20Profesional%20del%20servicio%20Outbound%20Agentes%20IA">Consultar Profesional</a>
+        </div>
+        <div class="plan">
+          <h3>Dedicado</h3>
+          <p class="tag">Trabajo continuo y prioridad.</p>
+          <div class="price">Q6,500 <small>por mes</small></div>
+          <ul>
+            <li>Hasta 80 empresas al mes</li>
+            <li>Los segmentos que hagan falta</li>
+            <li>Seguimiento semanal y llamada semanal</li>
+            <li>Revisión de la oferta y del guion</li>
+            <li>Prioridad sobre otros encargos</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://wa.me/50237648910?text=Hola%2C%20me%20interesa%20la%20combinaci%C3%B3n%20Dedicado%20del%20servicio%20Outbound%20Agentes%20IA">Consultar Dedicado</a>
         </div>
       </div>
-      <p class="plan-note">¿Plataforma web o integración con su CRM? <a href="https://wa.me/50237648910?text=Hola%2C%20quiero%20cotizar%20una%20soluci%C3%B3n%20a%20medida">Pida una cotización a medida</a>. Precios en quetzales; impuestos aplicables según ley.</p>
+      <p class="plan-note">El volumen y el alcance se confirman por escrito antes de empezar. ¿Necesita otra combinación, un segmento muy técnico o trabajo por proyecto? <a href="https://wa.me/50237648910?text=Hola%2C%20quiero%20cotizar%20otra%20combinaci%C3%B3n%20del%20servicio%20Outbound%20Agentes%20IA">Se cotiza aparte</a>. Precios en quetzales; impuestos aplicables según ley.</p>
+      <div class="warranty">
+        <h3>Garantía de entrega, no de resultado.</h3>
+        <p>Si un mes no le entrego las empresas investigadas y los correos redactados que acordamos, le devuelvo la parte proporcional a lo que faltó. Lo ya entregado no se reembolsa.</p>
+        <p>No puedo garantizarle respuestas, reuniones ni ventas. Nadie puede: dependen de su oferta, su precio y su mercado. Quien le prometa eso le está vendiendo otra cosa.</p>
+        <p>Los correos los envía usted desde su cuenta. Yo no escribo a ningún prospecto en su nombre. <a href="condiciones.html">Ver las condiciones completas</a>.</p>
+      </div>
     </div>
   </section>
 
@@ -313,10 +484,10 @@
         <h2>Diseñado para que usted mantenga el control.</h2>
       </div>
       <div class="trust">
-        <div class="t"><strong>No envía correos</strong><span>Redacta y organiza. El envío y la relación son suyos.</span></div>
-        <div class="t"><strong>Todo local</strong><span>Sus leads y borradores viven en su equipo, no en un servicio externo.</span></div>
+        <div class="t"><strong>No envía correos</strong><span>Redacta y organiza. El envío y la relación con el prospecto son suyos.</span></div>
+        <div class="t"><strong>Nada que instalar</strong><span>Ni programa, ni API key, ni máquina prendida. El trabajo corre de mi lado.</span></div>
         <div class="t"><strong>En español</strong><span>Tono y plantillas para su mercado, no traducciones automáticas.</span></div>
-        <div class="t"><strong>Licencia en regla</strong><span>Hermes es MIT; el skill se licencia para su uso comercial.</span></div>
+        <div class="t"><strong>Mes a mes</strong><span>Se paga por mes, no por año.</span></div>
       </div>
     </div>
   </section>
@@ -327,11 +498,14 @@
         <p class="kicker">Preguntas frecuentes</p>
         <h2>Lo que suele preguntarse antes.</h2>
       </div>
-      <details><summary>¿Necesito una API key?</summary><p>Sí. El agente usa un proveedor de LLM (OpenRouter, Anthropic, OpenAI, Google, entre otros). La clave y su consumo van aparte de la instalación.</p></details>
-      <details><summary>¿Funciona en Windows, macOS y Linux?</summary><p>Sí. Hermes Agent corre en los tres. La instalación se hace en su equipo, no en la nube.</p></details>
-      <details><summary>¿El agente contacta a los prospectos?</summary><p>No. Investiga, redacta y organiza el pipeline; usted revisa y envía. Esa frontera es deliberada.</p></details>
-      <details><summary>¿Cuánto tarda la instalación?</summary><p>Una sesión. El primer ciclo completo se verifica el mismo día con un prospecto real suyo.</p></details>
-      <details><summary>¿Qué pasa con mis datos?</summary><p>Se quedan en su equipo. El pipeline es un archivo local y no se comparte con terceros.</p></details>
+      <details><summary>¿Necesito instalar algo o pagar una API key?</summary><p>No. Ni programa, ni clave, ni una computadora prendida. Yo hago el trabajo desde mi cuenta y le entrego el resultado.</p></details>
+      <details><summary>¿Qué es Instinct?</summary><p>Es el agente con el que hago el trabajo: busca en la web, abre los sitios, redacta y mantiene la tabla. Yo dirijo el trabajo y reviso cada lote antes de entregarlo.</p></details>
+      <details><summary>¿Quién envía los correos?</summary><p>Usted, desde su propia cuenta. El agente redacta y nunca escribe a un prospecto en su nombre. Esa frontera es deliberada y no cambia con el plan.</p></details>
+      <details><summary>¿Los correos vienen con la dirección verificada?</summary><p>No del todo, y prefiero decirlo. Propongo el patrón del dominio y el nombre del decisor, y la dirección queda marcada «por verificar» hasta que usted la confirma al enviar. Verificarla en firme requiere un servicio aparte, que se puede contratar si lo quiere.</p></details>
+      <details><summary>¿Dónde viven mis leads?</summary><p>En mi cuenta de Instinct mientras trabajo para usted, y en la tabla que le comparto. Al cierre de cada mes le entrego el CSV completo. Si prefiere que todo quede en su equipo desde el primer día, está la versión de instalación.</p></details>
+      <details><summary>¿Cuánto tarda el primer lote?</summary><p>La puesta en marcha es una llamada. El primer lote llega en la semana siguiente, sobre un segmento suyo.</p></details>
+      <details><summary>¿Puedo cambiar de combinación o dejarlo?</summary><p>Sí. La combinación se ajusta al mes siguiente y la tabla es suya. Las condiciones de salida quedan por escrito antes de empezar.</p></details>
+      <details><summary>¿Y si prefiero tenerlo instalado en mi equipo?</summary><p>Existe la versión con Hermes Agent y el skill instalados, con pago único. Hace el mismo trabajo: cambia dónde corre y quién lo opera. <a href="instalacion.html">Está aquí</a>.</p></details>
     </div>
   </section>
 
@@ -339,16 +513,16 @@
     <div class="wrap inner">
       <div>
         <h2>¿Hablamos 15 minutos?</h2>
-        <p>Le muestro el flujo con un prospecto suyo y vemos si encaja.</p>
+        <p>Le muestro un lote real con un segmento suyo y compara las dos formas.</p>
       </div>
-      <a class="btn btn-primary" href="https://wa.me/50237648910?text=Hola%2C%20quiero%20agendar%2015%20minutos%20para%20ver%20Outbound%20Agentes%20IA">Escribir por WhatsApp</a>
+      <a class="btn btn-primary" href="https://wa.me/50237648910?text=Hola%2C%20quiero%20agendar%2015%20minutos%20para%20ver%20Outbound%20Agentes%20IA%20como%20servicio">Escribir por WhatsApp</a>
     </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Moris Polanco — Editorial Arjé · Guatemala</span>
+    <span>Moris Polanco · Editorial Arjé · Guatemala</span>
     <span>WhatsApp <a href="https://wa.me/50237648910">+502 3764 8910</a> · <a href="https://morispolanco.site">morispolanco.site</a></span>
   </div>
 </footer>
